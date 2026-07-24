@@ -8,4 +8,6 @@ dependencies = [
     "flask-cors>=6.0.5",
     "gunicorn>=26.0.0",
     "python-dotenv>=1.2.2",
+    "requests>=2.34.2",
+    "twilio>=9.10.9",
 ]

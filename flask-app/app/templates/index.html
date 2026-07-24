@@ -1,27 +1,380 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockCast — System Param Input</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d0d0e;
+      color: #e2e8f0;
+      display: flex;
+      min-height: 100vh;
+    }
+    .app-container {
+      display: flex;
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      border: 1px solid #27272a;
+      background-color: #121214;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
 
-{% block content %}
-<section class="hero">
-  <h1>Welcome to Flask App</h1>
-  <p>A lightweight Flask template with blueprints, config classes, and a REST API.</p>
-</section>
+    /* Left Input Panel */
+    .panel-left {
+      width: 42%;
+      background-color: #ffffff;
+      color: #18181b;
+      padding: 32px 28px;
+      border-right: 1px solid #e4e4e7;
+    }
+    .panel-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .panel-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #71717a;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: flex; gap: 12px; }
+    .form-row .form-group { flex: 1; }
 
-<section class="endpoints">
-  <h2>API Endpoints</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Method</th>
-        <th>Path</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>GET</td><td>/api/health</td><td>Health check</td></tr>
-      <tr><td>GET</td><td>/api/items</td><td>List items</td></tr>
-      <tr><td>POST</td><td>/api/items</td><td>Create item</td></tr>
-      <tr><td>GET</td><td>/api/items/:id</td><td>Get item by ID</td></tr>
-    </tbody>
-  </table>
-</section>
-{% endblock %}
+    label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #71717a;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      background-color: #fafafa;
+      color: #18181b;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #18181b;
+      background-color: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background-color: #27272a;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+    .btn-submit:hover { background-color: #18181b; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Right Output Panel */
+    .panel-right {
+      width: 58%;
+      background-color: #121214;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .top-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .location-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #22c55e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .dot { width: 6px; height: 6px; background-color: #22c55e; border-radius: 50%; }
+    .category-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: #27272a;
+      padding: 4px 10px;
+      border-radius: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .city-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 700;
+      margin-top: 16px;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .weather-metrics-grid {
+      display: flex;
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+      margin: 28px 0;
+      padding: 20px 0;
+    }
+    .metric-col { flex: 1; padding-right: 16px; }
+    .metric-col:first-child { border-right: 1px solid #27272a; }
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #71717a;
+      margin-bottom: 8px;
+    }
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .intensity-text {
+      font-size: 11px;
+      color: #38bdf8;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    .computed-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #71717a;
+      margin-bottom: 12px;
+    }
+    .computed-range {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 60px;
+      font-weight: 700;
+      color: #00f5a0;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .baseline-footer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #52525b;
+      text-align: right;
+      margin-top: 24px;
+    }
+
+    .standby-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #52525b;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- LEFT INPUT PANEL -->
+    <div class="panel-left">
+      <div class="panel-title">
+        <span>>_</span> SYSTEM.PARAM_INPUT
+      </div>
+      <div class="panel-subtitle">Configure baseline constraints for predictive modeling.</div>
+
+      <form id="recommendForm">
+        <div class="form-group">
+          <label for="city">Target Location (City)</label>
+          <input id="city" type="text" value="Ahmedabad" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="warm_beverages">Warm Beverages</option>
+              <option value="hot_snacks" selected>Hot Snacks</option>
+              <option value="cold_beverages">Cold Beverages</option>
+              <option value="dairy_chaas_lassi">Dairy (Chaas / Lassi)</option>
+              <option value="general_staples">General Staples</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tier">Vendor Tier</label>
+            <select id="tier">
+              <option value="standard_vendor">Standard Vendor</option>
+              <option value="retail_chain">Retail Chain</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="baseline">Baseline Units</label>
+          <input id="baseline" type="number" value="150" min="1" required>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">
+          EXECUTE_MODEL &rarr;
+        </button>
+      </form>
+    </div>
+
+    <!-- RIGHT OUTPUT PANEL -->
+    <div class="panel-right">
+      <div class="standby-state" id="standbyState">
+        <div style="font-size: 28px;">>_</div>
+        <div>SYSTEM STANDBY</div>
+        <div>AWAITING PARAM_INPUT</div>
+      </div>
+
+      <div id="activeState" style="display: none; height: 100%; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="top-badge-row">
+            <div class="location-badge"><span class="dot"></span> TARGET.LOC</div>
+            <div class="category-tag" id="displayCategory">HOT SNACKS</div>
+          </div>
+          <div class="city-heading" id="displayCity">AHMEDABAD</div>
+
+          <div class="weather-metrics-grid">
+            <div class="metric-col">
+              <div class="metric-label">TEMP.C</div>
+              <div class="metric-val">
+                <span id="displayTemp">--</span>&deg; <span style="font-size: 20px; color: #f97316;">🌡</span>
+              </div>
+            </div>
+            <div class="metric-col">
+              <div class="metric-label">PRECIP.PROB</div>
+              <div class="metric-val">
+                <span id="displayRain">--</span>% <span style="font-size: 20px; color: #38bdf8;">🌧</span>
+                <span class="intensity-text" id="displayIntensity"></span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="computed-label">&nearr; COMPUTED OPTIMAL RANGE (UNITS)</div>
+            <div class="computed-range" id="displayRange">--</div>
+          </div>
+        </div>
+
+        <div class="baseline-footer">
+          BASED ON BASELINE: <span id="displayBaseline">150</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('recommendForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const standbyState = document.getElementById('standbyState');
+    const activeState = document.getElementById('activeState');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const cityVal = document.getElementById('city').value.trim();
+      const categoryVal = document.getElementById('category').value;
+      const tierVal = document.getElementById('tier').value;
+      const baselineVal = document.getElementById('baseline').value.trim();
+
+      if (!cityVal || !baselineVal || Number(baselineVal) <= 0) {
+        alert("Please enter a valid city and baseline quantity.");
+        return;
+      }
+
+      const city = encodeURIComponent(cityVal);
+      const category = encodeURIComponent(categoryVal);
+      const tier = encodeURIComponent(tierVal);
+      const baseline = encodeURIComponent(baselineVal);
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "EXECUTING...";
+
+      try {
+        const res = await fetch(`/api/recommend?city=${city}&category=${category}&tier=${tier}&baseline=${baseline}`);
+
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.error || `Server Error (${res.status})`);
+        }
+
+        const data = await res.json();
+        const range = data.suggested_range;
+
+        // Populate Dashboard UI
+        document.getElementById('displayCity').innerText = data.city.toUpperCase();
+        document.getElementById('displayCategory').innerText = data.category.replace(/_/g, ' ').toUpperCase();
+        document.getElementById('displayTemp').innerText = Number(data.temp).toFixed(2);
+        document.getElementById('displayRain').innerText = Math.round(data.rain_prob);
+
+        if (data.rain_intensity && data.rain_intensity !== "none") {
+          document.getElementById('displayIntensity').innerText = `(${data.rain_intensity})`;
+        } else {
+          document.getElementById('displayIntensity').innerText = '';
+        }
+
+        document.getElementById('displayRange').innerText = `${range[0]} - ${range[1]}`;
+        document.getElementById('displayBaseline').innerText = baselineVal;
+
+        // Switch panel states
+        standbyState.style.display = 'none';
+        activeState.style.display = 'flex';
+
+      } catch (err) {
+        console.error("Fetch Error:", err);
+        alert(`Error: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "EXECUTE_MODEL \u2192";
+      }
+    });
+  </script>
+
+</body>
+</html>

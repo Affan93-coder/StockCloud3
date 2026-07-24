@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Weather Inventory Recommender"
+version = "1.0.0"
+id = "artifacts/weather-inventory"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23541
+
+[services.development]
+run = "pnpm --filter @workspace/weather-inventory run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/weather-inventory", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/weather-inventory/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23541"
+BASE_PATH = "/"
