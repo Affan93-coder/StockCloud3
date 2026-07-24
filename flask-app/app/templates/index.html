@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>Welcome to Flask App</h1>
+  <p>A lightweight Flask template with blueprints, config classes, and a REST API.</p>
+</section>
+
+<section class="endpoints">
+  <h2>API Endpoints</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Path</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td>/api/health</td><td>Health check</td></tr>
+      <tr><td>GET</td><td>/api/items</td><td>List items</td></tr>
+      <tr><td>POST</td><td>/api/items</td><td>Create item</td></tr>
+      <tr><td>GET</td><td>/api/items/:id</td><td>Get item by ID</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}
