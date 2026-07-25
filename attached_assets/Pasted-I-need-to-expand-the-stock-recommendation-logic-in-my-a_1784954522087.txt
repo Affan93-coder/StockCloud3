@@ -1,0 +1,78 @@
+I need to expand the stock recommendation logic in my app to include special seasonal surge products (items whose sales spike dramatically during specific weather/seasons) and additional retail categories for sellers and local street vendors.
+
+CRITICAL INSTRUCTION: DO NOT change or alter the app's visual design, styles, HTML/CSS structure, UI layout, routing, or weather API integration. Only update the recommendation logic function, mapping dictionary, or AI prompt.
+
+---
+
+### REQUIRED CATEGORY SCHEMA:
+For ANY weather condition predicted, the recommendation output MUST return items grouped cleanly into these 10 categories:
+
+1. High-Surge Seasonal Specials (Products with extreme sales spikes in specific weather)
+2. Food & Snacks
+3. Beverages
+4. Clothing & Apparel
+5. Footwear
+6. Health, Wellness & Pharmacy
+7. Personal Care & Skincare
+8. Household & Comfort Essentials
+9. Weather Protection & Travel Gear
+10. Commercial Vendor Supplies (Stall protection, display racks, heating/cooling equipment)
+
+---
+
+### DETAILED WEATHER & SEASONAL MAPPING:
+
+#### 1. Hot & Summer Weather (High Temp / Heatwave / Sunny):
+- High-Surge Seasonal Specials: Water bottles/flasks, ice-cream molds, pool floaties, portable mist fans, coconut cutters, lemon squeezers, bamboo blinds.
+- Food & Snacks: Watermelon, cucumber, ice creams, popsicles, chilled salads, mangoes, light curd-based snacks.
+- Beverages: Chilled coconut water, lemonade, fruit juices, iced teas, cold coffee, buttermilk, glucose/electrolyte drinks.
+- Clothing & Apparel: Light cotton wear, linen shirts, caps, sun hats, UV sleeves, light scarves.
+- Footwear: Sandals, flip-flops, breathable canvas slip-ons, open-toe slides.
+- Health & Wellness: Glucose powder, ORS packets, heat rash powders, eye drops.
+- Personal Care: Sunscreen lotion, aloe vera gel, wet wipes, face mists.
+- Household: Table fans, air cooler pads, bamboo mats, blackout curtains.
+- Weather Protection: UV umbrellas, polarized sunglasses, cooling neck towels.
+- Vendor Supplies: Large stall awnings, ice boxes/coolers, misting units, battery fans.
+
+#### 2. Cold & Winter Weather (Low Temp / Chilly / Snow):
+- High-Surge Seasonal Specials: Room heaters, hot water bags, thermal flasks, lip balms, jaggery/gud sweets, dry fruit gift packs.
+- Food & Snacks: Hot soups, roasted peanuts/corn, dry fruits, hot fried snacks, seasonal winter sweets (gajak, chikki).
+- Beverages: Hot tea (chai), coffee, hot chocolate, warm herbal infusions/kadha.
+- Clothing & Apparel: Woolen sweaters, heavy jackets, thermals, mufflers, beanies, gloves.
+- Footwear: Insulated boots, closed leather shoes, thick woolen socks.
+- Health & Wellness: Cough drops, throat lozenges, vapor rubs, immune-boosting supplements.
+- Personal Care: Heavy cold creams, petroleum jelly, body butter, moisturizing lotions.
+- Household: Room heaters, electric blankets, heavy quilts, hot water bottles.
+- Weather Protection: Ear muffs, windproof wraps, thermal gloves.
+- Vendor Supplies: Heavy canvas stall covers, portable heaters, large insulated tea/coffee thermos dispensers.
+
+#### 3. Rainy & Monsoon Weather (Heavy Rain / Storms / High Humidity):
+- High-Surge Seasonal Specials: Umbrellas, raincoats, waterproof phone pouches, anti-fungal powders, instant noodles, tarpaulins.
+- Food & Snacks: Hot fried fritters (pakoras), roasted corn on the cob, instant noodles, spicy hot snacks.
+- Beverages: Hot tea, ginger coffee, warm herbal brews, bottled purified drinking water.
+- Clothing & Apparel: Quick-dry synthetic clothes, waterproof jackets, hooded windbreakers.
+- Footwear: Rubber rainboots, waterproof floaters, anti-slip rubber sandals.
+- Health & Wellness: Antiseptic liquids, anti-fungal powders, mosquito repellent creams, fever/cold basics.
+- Personal Care: Waterproof sunscreen, anti-bacterial wipes, hand sanitizers.
+- Household: Dehumidifier packs, moisture absorbers, clothes drying racks, mosquito swatters.
+- Weather Protection: Heavy-duty umbrellas, rain covers for backpacks, waterproof boots.
+- Vendor Supplies: Thick waterproof tarps, plastic roll sheets for stall wrapping, elevated floor pallets, plastic carry bags.
+
+#### 4. Moderate & Fair Weather (Mild Temp / Spring / Autumn):
+- High-Surge Seasonal Specials: Festival decoration items, outdoor picnic mats, trendy casual accessories.
+- Food & Snacks: Fresh seasonal fruits, bakery items, local street food, sandwiches, chaat.
+- Beverages: Fresh fruit juices, milkshakes, soft drinks, ambient bottled tea/coffee.
+- Clothing & Apparel: Denim jackets, full-sleeve cotton shirts, casual dresses, light hoodies.
+- Footwear: Standard sneakers, loafers, casual slip-ons.
+- Health & Wellness: Daily multivitamins, basic first-aid supplies.
+- Personal Care: Light daily moisturizers, everyday sunscreens, body lotions.
+- Household: Indoor plants, standard bedding, general home decor.
+- Weather Protection: Light sunglasses, casual caps.
+- Vendor Supplies: Standard display racks, promotional banners, basic packaging bags.
+
+---
+
+### TECHNICAL INSTRUCTIONS:
+1. Locate the prediction logic file or LLM system prompt handler in the codebase.
+2. Ensure the output structure matches what your frontend expects (e.g., array of category objects or nested dictionary) so no layout components break.
+3. Verify that predictions dynamically update when different weather inputs (temperature, precipitation, condition text) are supplied.

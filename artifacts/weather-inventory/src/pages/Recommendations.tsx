@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { ArrowUpDown, ArrowUp, ArrowDown, AlertTriangle, Package } from 'lucide-react';
 import {
   useGetRecommendations,
@@ -30,11 +30,18 @@ export function Recommendations() {
     data: recsData,
     isLoading,
     isError,
+    error: recsErr,
     refetch,
   } = useGetRecommendations(
     { city: searchCity },
     { query: { enabled: !!searchCity, queryKey: getGetRecommendationsQueryKey({ city: searchCity }) } }
   );
+
+  useEffect(() => {
+    if (recsErr) {
+      console.error('[RecommendationsFetch] Failed to load recommendations:', recsErr);
+    }
+  }, [recsErr]);
 
   const handleSearch = (newCity: string) => {
     updateCity(newCity);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import {
   AlertTriangle,
@@ -23,6 +23,23 @@ import { StatCard } from '@/components/StatCard';
 import { SkeletonWeather, SkeletonCard, SkeletonRow } from '@/components/SkeletonCard';
 import { cn } from '@/lib/utils';
 
+/** Extract a human-readable message from an unknown error value. */
+function extractMessage(err: unknown): string {
+  if (!err) return 'Unknown error';
+  if (typeof err === 'string') return err;
+  if (typeof err === 'object') {
+    // Orval ApiError shape: { status, data: { error } }
+    const e = err as Record<string, unknown>;
+    if (e['data'] && typeof e['data'] === 'object') {
+      const data = e['data'] as Record<string, unknown>;
+      if (typeof data['error'] === 'string') return data['error'];
+    }
+    if (typeof e['message'] === 'string') return e['message'];
+    if (typeof e['statusText'] === 'string') return e['statusText'];
+  }
+  return String(err);
+}
+
 export function Dashboard() {
   const { city, updateCity } = useCity();
   const [searchCity, setSearchCity] = useState(city);
@@ -31,6 +48,7 @@ export function Dashboard() {
     data: weather,
     isLoading: weatherLoading,
     isError: weatherError,
+    error: weatherErr,
     refetch: refetchWeather,
   } = useGetWeather(
     { city: searchCity },
@@ -41,11 +59,25 @@ export function Dashboard() {
     data: recsData,
     isLoading: recsLoading,
     isError: recsError,
+    error: recsErr,
     refetch: refetchRecs,
   } = useGetRecommendations(
     { city: searchCity },
     { query: { enabled: !!searchCity, queryKey: getGetRecommendationsQueryKey({ city: searchCity }) } }
   );
+
+  // Log detailed errors to the console for debugging without exposing them in the UI
+  useEffect(() => {
+    if (weatherErr) {
+      console.error('[WeatherFetch] Failed to load weather data:', weatherErr);
+    }
+  }, [weatherErr]);
+
+  useEffect(() => {
+    if (recsErr) {
+      console.error('[RecommendationsFetch] Failed to load recommendations:', recsErr);
+    }
+  }, [recsErr]);
 
   const handleSearch = (newCity: string) => {
     updateCity(newCity);
@@ -106,6 +138,7 @@ export function Dashboard() {
         ) : weatherError ? (
           <ErrorState
             message="Unable to fetch weather data for this city."
+            detail={extractMessage(weatherErr)}
             onRetry={() => refetchWeather()}
           />
         ) : weather ? (
@@ -183,6 +216,7 @@ export function Dashboard() {
           <div className="p-6">
             <ErrorState
               message="Unable to load recommendations."
+              detail={extractMessage(recsErr)}
               onRetry={() => refetchRecs()}
             />
           </div>
@@ -243,11 +277,24 @@ export function Dashboard() {
   );
 }
 
-function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
+function ErrorState({
+  message,
+  detail,
+  onRetry,
+}: {
+  message: string;
+  detail?: string;
+  onRetry: () => void;
+}) {
   return (
     <div className="flex flex-col items-center gap-2 py-6 text-center">
       <AlertTriangle className="w-6 h-6 text-destructive" />
       <p className="text-sm text-muted-foreground">{message}</p>
+      {detail && detail !== message && (
+        <p className="text-xs text-muted-foreground/60 font-mono max-w-sm break-words">
+          {detail}
+        </p>
+      )}
       <button
         data-testid="button-retry"
         onClick={onRetry}
